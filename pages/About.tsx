@@ -1,8 +1,14 @@
 
-import React from 'react';
-import { VILLAGE_FAMILIES, VILLAGE_PRESIDENTS, HISTORY_MILESTONES, ASSOCIATIONS } from '../constants';
+import React, { useState } from 'react';
+import { VILLAGE_FAMILIES, VILLAGE_PRESIDENTS, HISTORY_MILESTONES, ASSOCIATIONS, HISTORICAL_ARCHIVES } from '../constants';
+import ArchiveViewerModal from '../components/ArchiveViewerModal';
+import { HistoricalArchive } from '../types';
 
 const About: React.FC = () => {
+  const [selectedArchive, setSelectedArchive] = useState<HistoricalArchive | null>(null);
+  const [isArchiveModalOpen, setIsArchiveModalOpen] = useState(false);
+
+  const plan1893 = HISTORICAL_ARCHIVES[0];
   return (
     <div className="animate-in fade-in duration-500">
       {/* Hero Header */}
@@ -112,6 +118,97 @@ const About: React.FC = () => {
         </div>
       </section>
 
+      {/* Archive Historique de 1893 : Plan du Sénatus-Consulte */}
+      {plan1893 && (
+        <section className="py-24 bg-stone-900 text-white relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              {/* Text context (5 cols) */}
+              <div className="lg:col-span-5 space-y-6">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-1 rounded bg-village-yellow text-stone-950 text-xs font-bold uppercase tracking-wider font-sans">
+                    Archive Historique 1893
+                  </span>
+                  <span className="text-stone-400 text-xs font-sans">Document Officiel</span>
+                </div>
+
+                <h2 className="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight leading-tight">
+                  Le Plan du Sénatus-Consulte de 1893
+                </h2>
+
+                <p className="text-sm sm:text-base text-stone-300 font-light leading-relaxed">
+                  Document cartographique d'une valeur historique inestimable : le relevé officiel du Service de la Topographie délimitant le <strong>Douar Idjeur</strong> (Tribu des Beni-Idjeur Djebel) et fixant les limites territoriales du <strong>Canton d'Iguersafene</strong>.
+                </p>
+
+                <div className="space-y-3 pt-2 text-xs text-stone-300 border-t border-stone-800">
+                  <div className="flex items-start gap-2">
+                    <span className="text-village-yellow font-bold shrink-0">•</span>
+                    <span><strong>Canton d'Iguersafene :</strong> Délimité au nord par la forêt d'Akfadou et à l'ouest par le ruisseau ancestral.</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <span className="text-village-yellow font-bold shrink-0">•</span>
+                    <span><strong>Tribus riveraines :</strong> Frontières coutumières avec les Beni Ghobri et les Beni Mansour.</span>
+                  </div>
+                </div>
+
+                <div className="pt-4 flex flex-wrap gap-4">
+                  <button
+                    onClick={() => {
+                      setSelectedArchive(plan1893);
+                      setIsArchiveModalOpen(true);
+                    }}
+                    className="px-6 py-3.5 rounded-xl bg-village-yellow hover:bg-amber-400 text-stone-950 font-bold text-sm transition-all shadow-lg shadow-amber-500/20 inline-flex items-center gap-2.5 hover:scale-102"
+                  >
+                    <svg className="w-5 h-5 text-stone-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+                    </svg>
+                    Examiner le Plan en Haute Résolution
+                  </button>
+                  <a
+                    href={plan1893.imageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/20 transition-colors inline-flex items-center gap-2"
+                  >
+                    Ouvrir l'image
+                  </a>
+                </div>
+              </div>
+
+              {/* Map Image Preview with Magnifier Effect (7 cols) */}
+              <div className="lg:col-span-7">
+                <div 
+                  onClick={() => {
+                    setSelectedArchive(plan1893);
+                    setIsArchiveModalOpen(true);
+                  }}
+                  className="group relative rounded-3xl overflow-hidden border-2 border-stone-700 bg-stone-950 shadow-2xl cursor-pointer hover:border-village-yellow transition-all"
+                >
+                  <img
+                    src={plan1893.imageUrl}
+                    alt={plan1893.title}
+                    className="w-full h-[400px] sm:h-[480px] object-contain bg-stone-950 p-2 group-hover:scale-102 transition-transform duration-500"
+                  />
+
+                  {/* Gradient Overlay & Hover Badge */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity" />
+
+                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-stone-200 bg-stone-900/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-stone-700">
+                    <div className="truncate">
+                      <span className="font-semibold text-white block">Sénatus-Consulte — Douar Idjeur (1893)</span>
+                      <span className="text-stone-400 text-[11px]">Relevé manuscrit original de la Commission de délimitation</span>
+                    </div>
+                    <span className="px-3 py-1 bg-village-yellow text-stone-950 rounded-lg font-bold text-xs shrink-0 ml-3">
+                      Zoomer
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Organisation Sociale */}
       <section className="py-32 bg-white">
         <div className="max-w-7xl mx-auto px-4">
@@ -185,6 +282,13 @@ const About: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Archive Viewer Modal */}
+      <ArchiveViewerModal
+        archive={selectedArchive}
+        isOpen={isArchiveModalOpen}
+        onClose={() => setIsArchiveModalOpen(false)}
+      />
     </div>
   );
 };

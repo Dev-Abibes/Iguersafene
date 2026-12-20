@@ -1,6 +1,7 @@
 
 import React from 'react';
-import { NEWS } from '../constants';
+import { useVillageData } from '../services/dataStore';
+import FormattedContent from '../components/FormattedContent';
 
 interface NewsDetailProps {
   newsId: string | null;
@@ -8,7 +9,8 @@ interface NewsDetailProps {
 }
 
 const NewsDetail: React.FC<NewsDetailProps> = ({ newsId, onBack }) => {
-  const article = NEWS.find(n => n.id === newsId);
+  const { articles } = useVillageData();
+  const article = articles.find(n => n.id === newsId);
 
   if (!article) {
     return (
@@ -60,8 +62,8 @@ const NewsDetail: React.FC<NewsDetailProps> = ({ newsId, onBack }) => {
             {article.summary}
           </p>
           
-          <div className="prose prose-lg max-w-none text-gray-700 space-y-6 leading-relaxed whitespace-pre-line">
-            {article.content}
+          <div className="max-w-none text-gray-700 space-y-6 leading-relaxed">
+            <FormattedContent content={article.content} />
             <div className="mt-10 p-6 bg-gray-50 rounded-2xl border border-gray-100">
               <p className="text-sm italic font-light">
                 Cet article a été rédigé par la rédaction du portail Iguersafene - Village du Monde pour documenter et préserver notre patrimoine démocratique unique.

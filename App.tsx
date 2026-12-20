@@ -13,7 +13,9 @@ import Events from './pages/Events';
 import Gallery from './pages/Gallery';
 import Rules from './pages/Rules';
 import Contact from './pages/Contact';
-import AIAssistant from './components/AIAssistant';
+import VillageMapPage from './pages/VillageMapPage';
+import Admin from './pages/Admin';
+import AnnouncementBanner from './components/AnnouncementBanner';
 
 const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<Page>('home');
@@ -23,7 +25,7 @@ const App: React.FC = () => {
   // Sync with URL hash if present
   useEffect(() => {
     const hash = window.location.hash.replace('#', '') as Page;
-    if (NAV_ITEMS.some(item => item.id === hash)) {
+    if (NAV_ITEMS.some(item => item.id === hash) || hash === 'admin') {
       setCurrentPage(hash);
     }
   }, []);
@@ -41,6 +43,7 @@ const App: React.FC = () => {
   const renderPage = () => {
     switch (currentPage) {
       case 'home': return <Home onNavigate={navigate} />;
+      case 'map': return <VillageMapPage onNavigate={navigate} />;
       case 'about': return <About />;
       case 'museum': return <Museum />;
       case 'news': return <News onSelectNews={(id) => navigate('news-detail', id)} />;
@@ -50,6 +53,7 @@ const App: React.FC = () => {
       case 'video': return <Gallery type="video" />;
       case 'rules': return <Rules />;
       case 'contact': return <Contact />;
+      case 'admin': return <Admin onNavigate={navigate} />;
       default: return <Home onNavigate={navigate} />;
     }
   };
@@ -64,13 +68,11 @@ const App: React.FC = () => {
       />
       
       <main className="flex-grow pt-20">
+        <AnnouncementBanner onNavigate={navigate} />
         {renderPage()}
       </main>
 
       <Footer onNavigate={navigate} />
-      
-      {/* AI Assistant Button */}
-      <AIAssistant />
     </div>
   );
 };

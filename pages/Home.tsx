@@ -1,209 +1,337 @@
-
 import React from 'react';
 import { Page } from '../types';
-import { NEWS, EVENTS } from '../constants';
+import { useVillageData } from '../services/dataStore';
+import HeroSlideshow from '../components/HeroSlideshow';
 
 interface HomeProps {
-  onNavigate: (page: Page) => void;
+  onNavigate: (page: Page, id?: string) => void;
 }
 
 const Home: React.FC<HomeProps> = ({ onNavigate }) => {
+  const { articles } = useVillageData();
+  // Select top 3 news for a clean, non-cluttered editorial display
+  const featuredArticle = articles[0];
+  const sideArticles = articles.slice(1, 3);
+
   return (
-    <div className="animate-in fade-in duration-700">
-      {/* Hero Section */}
-      <section className="relative h-[90vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img 
-            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=1920" 
-            alt="Village d'Iguersafene" 
-            className="w-full h-full object-cover scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
-        </div>
-        
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="max-w-3xl text-white">
-            <div className="flex space-x-2 mb-6">
-                <span className="w-8 h-1 bg-village-green rounded-full"></span>
-                <span className="w-8 h-1 bg-village-yellow rounded-full"></span>
-                <span className="w-8 h-1 bg-village-red rounded-full"></span>
-                <span className="w-8 h-1 bg-village-blue rounded-full"></span>
-            </div>
-            <span className="inline-block px-3 py-1 bg-village-blue text-[10px] font-black uppercase tracking-[0.3em] rounded mb-6">Iguersafene — Village du Monde</span>
-            <h1 className="text-5xl md:text-8xl font-bold font-display leading-tight mb-6">
-              L'Âme Vive <br/>
-              <span className="text-village-yellow">de la Kabylie</span>
-            </h1>
-            <p className="text-lg md:text-xl text-gray-200 mb-10 leading-relaxed font-light max-w-xl">
-              Découvrez un modèle de solidarité, de propreté et de culture ancestrale. Iguersafene, un village où l'avenir s'écrit avec nos racines.
-            </p>
-            <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-              <button 
-                onClick={() => onNavigate('about')}
-                className="px-10 py-4 bg-village-green hover:bg-village-green/90 text-white rounded-xl font-black transition-all shadow-xl shadow-village-green/20"
-              >
-                Découvrir l'Histoire
-              </button>
-              <button 
-                onClick={() => onNavigate('contact')}
-                className="px-10 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border-2 border-white/20 rounded-xl font-black transition-all"
-              >
-                Mairie en ligne
-              </button>
-            </div>
-          </div>
-        </div>
+    <div className="animate-in fade-in duration-300">
+      {/* 1. Diaporama en Mouvement (Présentation du village) */}
+      <HeroSlideshow onNavigate={onNavigate} />
 
-        {/* Floating Stats */}
-        <div className="absolute bottom-0 left-0 right-0 translate-y-1/2 z-10 hidden lg:block">
-          <div className="max-w-5xl mx-auto grid grid-cols-4 gap-6 px-4">
-            {[
-              { label: 'Martyrs', val: '99', color: 'text-village-red', border: 'border-village-red' },
-              { label: 'Propreté', val: 'N°1', color: 'text-village-green', border: 'border-village-green' },
-              { label: 'Altitude', val: '890m', color: 'text-village-yellow', border: 'border-village-yellow' },
-              { label: 'Rayonnement', val: 'Mondial', color: 'text-village-blue', border: 'border-village-blue' }
-            ].map((s, i) => (
-              <div key={i} className={`bg-white p-8 rounded-2xl shadow-2xl border-b-4 ${s.border} text-center transform transition hover:-translate-y-4`}>
-                <div className={`text-3xl font-black mb-1 ${s.color}`}>{s.val}</div>
-                <div className="text-[10px] text-gray-400 uppercase tracking-[0.2em] font-black">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Clean Village Section */}
-      <section className="py-32 bg-white pt-48 lg:pt-32">
+      {/* 2. Repères Clés en 4 Chiffres (Clarté & concision) */}
+      <section className="bg-stone-50 border-b border-stone-200 py-8 sm:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-20 items-center">
-            <div className="relative">
-              <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=800" alt="Nature" className="rounded-[2.5rem] shadow-2xl relative z-10" />
-              <div className="absolute -top-6 -left-6 w-full h-full bg-village-green/10 rounded-[2.5rem] -z-0"></div>
-              <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-village-yellow rounded-full z-20 flex items-center justify-center text-center p-4 shadow-xl rotate-12">
-                <span className="text-white font-black text-xs uppercase leading-tight">Village le plus Propre</span>
-              </div>
-            </div>
-            <div>
-              <span className="text-village-green font-black text-xs tracking-widest uppercase mb-4 block">Concours Rabah Aïssat</span>
-              <h2 className="text-5xl font-bold font-display text-gray-900 mb-8 leading-tight">Un héritage <br/><span className="text-village-green">écologique</span> unique</h2>
-              <p className="text-gray-600 text-lg leading-relaxed mb-8">
-                Sacré village le plus propre en 2014, Iguersafene est une référence méditerranéenne en gestion citoyenne. Tri sélectif, compostage collectif et rues fleuries font notre fierté quotidienne.
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <div className="flex flex-col">
+              <span className="text-2xl sm:text-3xl font-bold font-display text-village-green mb-1">
+                N°1
+              </span>
+              <h3 className="text-sm font-semibold text-stone-900 mb-1">
+                Village Écologique
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed font-light">
+                Lauréat du prix Rabah Aïssat du village le plus propre de Tizi Ouzou.
               </p>
-              <div className="grid grid-cols-2 gap-8 mb-10">
-                <div className="p-4 border-l-4 border-village-green bg-village-green/5">
-                    <h4 className="font-bold text-village-green">Tiwizi</h4>
-                    <p className="text-sm text-gray-500">Travaux collectifs pour le bien commun.</p>
-                </div>
-                <div className="p-4 border-l-4 border-village-blue bg-village-blue/5">
-                    <h4 className="font-bold text-village-blue">Tajmaât</h4>
-                    <p className="text-sm text-gray-500">Démocratie participative millénaire.</p>
-                </div>
-              </div>
-              <button onClick={() => onNavigate('about')} className="text-village-green font-black uppercase text-sm tracking-widest border-b-2 border-village-green pb-1 hover:text-village-blue hover:border-village-blue transition-colors">En savoir plus</button>
+            </div>
+
+            <div className="flex flex-col">
+              <span className="text-2xl sm:text-3xl font-bold font-display text-village-yellow mb-1">
+                890 m
+              </span>
+              <h3 className="text-sm font-semibold text-stone-900 mb-1">
+                Altitude & Nature
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed font-light">
+                Niché au pied du massif d'Akfadou, terre de sources pures et de chênes.
+              </p>
+            </div>
+
+            <div className="flex flex-col">
+              <span className="text-2xl sm:text-3xl font-bold font-display text-village-blue mb-1">
+                Tajmaât
+              </span>
+              <h3 className="text-sm font-semibold text-stone-900 mb-1">
+                Démocratie Directe
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed font-light">
+                Assemblée séculaire où chaque citoyen prend part aux décisions.
+              </p>
+            </div>
+
+            <div className="flex flex-col">
+              <span className="text-2xl sm:text-3xl font-bold font-display text-village-red mb-1">
+                99 Martyrs
+              </span>
+              <h3 className="text-sm font-semibold text-stone-900 mb-1">
+                Mémoire Sacrée
+              </h3>
+              <p className="text-xs text-stone-600 leading-relaxed font-light">
+                Honneur éternel aux enfants du village tombés le 4 décembre 1957.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* News & Events Grid */}
-      <section className="py-24 bg-gray-50">
+      {/* 3. L'Actualité du Village (3 articles phares, mise en page épurée) */}
+      <section className="py-16 sm:py-20 bg-white" id="actualites">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 space-y-4 md:space-y-0 text-center md:text-left">
+          <div className="flex items-end justify-between mb-10 pb-4 border-b border-stone-200">
             <div>
-              <h2 className="text-4xl font-bold font-display text-gray-900 mb-4">Le Pouls du Village</h2>
-              <div className="flex space-x-1 justify-center md:justify-start">
-                <div className="w-8 h-1 bg-village-green rounded-full"></div>
-                <div className="w-4 h-1 bg-village-yellow rounded-full"></div>
-              </div>
+              <span className="text-xs uppercase tracking-widest text-village-blue font-semibold block mb-1 font-sans">
+                Journal Communautaire
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 tracking-tight">
+                L'Actualité du Village
+              </h2>
             </div>
-            <button onClick={() => onNavigate('news')} className="px-6 py-2 bg-white border-2 border-gray-100 rounded-full text-village-blue font-black text-xs uppercase tracking-widest hover:bg-village-blue hover:text-white transition-all">Toute l'actualité</button>
+
+            <button
+              onClick={() => onNavigate('news')}
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-stone-900 hover:text-village-green transition-colors"
+            >
+              <span>Tout le journal</span>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {NEWS.map((n, i) => (
-              <article key={n.id} className="bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all group cursor-pointer" onClick={() => onNavigate('news')}>
-                <div className="h-64 relative overflow-hidden">
-                  <img src={n.image} alt={n.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                  <div className={`absolute top-6 left-6 px-3 py-1 rounded-full text-[10px] font-black uppercase text-white shadow-lg ${i % 2 === 0 ? 'bg-village-blue' : 'bg-village-green'}`}>
-                    {n.category}
-                  </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Article Principal (7 cols) */}
+            {featuredArticle && (
+              <article 
+                className="lg:col-span-7 group cursor-pointer bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:border-stone-300 transition-all flex flex-col justify-between"
+                onClick={() => onNavigate('news-detail', featuredArticle.id)}
+              >
+                <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-stone-200">
+                  <img
+                    src={featuredArticle.image}
+                    alt={featuredArticle.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                  />
                 </div>
-                <div className="p-8">
-                  <time className="text-[10px] font-black text-gray-300 uppercase tracking-widest mb-4 block">
-                    {new Date(n.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
-                  </time>
-                  <h3 className="text-xl font-bold mb-4 group-hover:text-village-blue transition-colors leading-tight">{n.title}</h3>
-                  <p className="text-gray-500 text-sm line-clamp-3 mb-6 font-light">{n.summary}</p>
-                  <div className="flex items-center text-village-blue font-black text-xs uppercase tracking-tighter group-hover:translate-x-2 transition-transform">
-                    Découvrir
-                    <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                  <div>
+                    {/* Unboxed Metadata (Zero-pill) */}
+                    <div className="flex items-center gap-2 text-xs text-stone-500 mb-2 font-sans">
+                      <span>{new Date(featuredArticle.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-semibold text-stone-800">{featuredArticle.category}</span>
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl font-display font-bold text-stone-900 group-hover:text-village-blue transition-colors mb-3 leading-snug">
+                      {featuredArticle.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-stone-600 line-clamp-3 leading-relaxed font-light mb-4">
+                      {featuredArticle.summary}
+                    </p>
                   </div>
+
+                  <span className="text-xs font-semibold text-village-blue inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    Lire l'article complet →
+                  </span>
                 </div>
               </article>
-            ))}
+            )}
+
+            {/* Deux Articles Secondaires (5 cols) */}
+            <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+              {sideArticles.map(item => (
+                <article
+                  key={item.id}
+                  onClick={() => onNavigate('news-detail', item.id)}
+                  className="p-5 sm:p-6 bg-stone-50 rounded-2xl border border-stone-200 hover:border-stone-300 transition-all cursor-pointer group flex flex-col justify-between flex-1"
+                >
+                  <div>
+                    <div className="flex items-center gap-2 text-xs text-stone-500 mb-2 font-sans">
+                      <span>{new Date(item.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-semibold text-stone-800">{item.category}</span>
+                    </div>
+
+                    <h4 className="text-base sm:text-lg font-display font-bold text-stone-900 group-hover:text-village-blue transition-colors mb-2 leading-snug">
+                      {item.title}
+                    </h4>
+
+                    <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed font-light mb-3">
+                      {item.summary}
+                    </p>
+                  </div>
+
+                  <span className="text-xs font-semibold text-village-blue inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    Lire →
+                  </span>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Resistance CTA */}
-      <section className="py-24 bg-village-red relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
-            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
-                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" strokeWidth="0.5"/>
-                </pattern>
-                <rect width="100%" height="100%" fill="url(#grid)" />
-            </svg>
-        </div>
-        <div className="max-w-4xl mx-auto px-4 text-center text-white relative z-10">
-          <span className="text-xs font-black uppercase tracking-[0.5em] mb-6 block opacity-80">Mémoire & Honneur</span>
-          <h2 className="text-5xl font-bold font-display mb-8">99 Martyrs, Une Liberté</h2>
-          <p className="text-xl opacity-90 mb-12 font-light italic leading-relaxed">"Un village brûlé le 4 décembre 1957, mais une âme de résistance qui ne s'éteindra jamais."</p>
-          <button 
-            onClick={() => onNavigate('about')}
-            className="px-12 py-5 bg-white text-village-red rounded-xl font-black text-lg hover:scale-105 transition-all shadow-2xl"
-          >
-            Consulter le Musée Digital
-          </button>
+      {/* 4. Carte du Village & Cadastre 1893 (Invitation claire et non encombrée) */}
+      <section className="py-16 sm:py-20 bg-stone-900 text-white relative overflow-hidden" id="carte">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Context & CTAs */}
+            <div className="lg:col-span-6 space-y-6">
+              <span className="text-xs uppercase tracking-widest text-village-yellow font-semibold block font-sans">
+                Territoire & Histoire
+              </span>
+
+              <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-white leading-tight">
+                La Carte Interactive d'Iguersafene & Son Cadastre de 1893
+              </h2>
+
+              <p className="text-stone-300 text-sm sm:text-base font-light leading-relaxed">
+                Explorez les 8 hauts lieux du village (Tajmaât, Mémorial des 99 Martyrs, la Grande Fontaine Tala, le centre de tri écologique, la forêt d'Akfadou) et comparez la géographie moderne avec le relevé manuscrit officiel de 1893 du <strong>Douar Idjeur</strong>.
+              </p>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <button
+                  onClick={() => onNavigate('map')}
+                  className="px-5 py-3 rounded-xl bg-village-green hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm transition-colors inline-flex items-center gap-2 shadow-sm"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                  </svg>
+                  Explorer la Carte Interactive
+                </button>
+
+                <button
+                  onClick={() => onNavigate('about')}
+                  className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm border border-white/20 transition-colors inline-flex items-center gap-2"
+                >
+                  <span>Voir le Plan de 1893</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Visual Card / Teaser Preview */}
+            <div className="lg:col-span-6">
+              <div 
+                onClick={() => onNavigate('map')}
+                className="group relative rounded-2xl overflow-hidden border border-stone-700 bg-stone-950 cursor-pointer shadow-xl hover:border-village-yellow transition-all"
+              >
+                <img
+                  src="/assets/aistudio/plan_ed8b795f.png"
+                  alt="Plan Cadastral 1893 et Carte du Village"
+                  className="w-full h-72 sm:h-88 object-contain bg-stone-950 p-2 group-hover:scale-102 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs bg-stone-900/90 backdrop-blur-md px-4 py-3 rounded-xl border border-stone-700">
+                  <div>
+                    <span className="font-semibold text-white block">8 Lieux Culturels & Cadastre 1893</span>
+                    <span className="text-stone-400 text-[11px]">Cliquez pour ouvrir la carte interactive complète</span>
+                  </div>
+                  <span className="px-3 py-1 bg-village-green text-white rounded-lg font-semibold text-xs shrink-0 ml-3">
+                    Ouvrir
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Events Quick View */}
-      <section className="py-32 bg-white">
+      {/* 5. Tajmaât & Démocratie Participative (Essentiel) */}
+      <section className="py-16 sm:py-20 bg-stone-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-            <div>
-              <span className="text-village-yellow font-black text-xs tracking-[0.3em] uppercase mb-4 block">Agenda Kabyle</span>
-              <h2 className="text-5xl font-bold font-display text-gray-900 mb-10 leading-tight">Célébrer <br/> ensemble</h2>
-              <p className="text-gray-600 mb-12 text-lg leading-relaxed font-light">Tiwizi, Lakhwan, Lweziâa... La vie communautaire à Iguersafene est un tissu de traditions partagées. Ne manquez aucun rendez-vous social.</p>
-              <button 
-                onClick={() => onNavigate('events')}
-                className="inline-flex items-center space-x-4 text-village-blue font-black text-sm uppercase tracking-widest group"
-              >
-                <span>Agenda Complet</span>
-                <div className="w-12 h-12 rounded-full bg-village-blue text-white flex items-center justify-center group-hover:rotate-45 transition-all shadow-lg shadow-village-blue/20">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </div>
-              </button>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <span className="text-xs uppercase tracking-widest text-village-green font-semibold block font-sans">
+                Organisation Sociale
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 tracking-tight">
+                Tajmaât : L'Âme et la Voix du Village
+              </h2>
+              <p className="text-stone-600 text-sm sm:text-base font-light leading-relaxed">
+                À Iguersafene, la Tajmaât est l'institution souveraine où se perpétue la démocratie directe kabyle. Dans le respect de la parole de chacun, les villageois y organisent les chantiers bénévoles (<em>Tiwizi</em>), la solidarité hivernale (<em>Lweziâa</em>) et la protection de l'environnement.
+              </p>
+              <div className="pt-2">
+                <button
+                  onClick={() => onNavigate('about')}
+                  className="text-xs sm:text-sm font-semibold text-village-green hover:text-emerald-700 inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span>Découvrir l'histoire complète du village</span>
+                  <span>→</span>
+                </button>
+              </div>
             </div>
-            <div className="space-y-6">
-              {EVENTS.map((e, i) => (
-                <div key={e.id} className="bg-gray-50 p-8 rounded-3xl border border-gray-100 flex items-center space-x-8 hover:bg-white hover:shadow-xl transition-all">
-                  <div className="flex-shrink-0 w-24 h-24 bg-white p-2 rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <img src={e.image} alt={e.title} className="w-full h-full object-cover rounded-xl" />
-                  </div>
-                  <div className="flex-grow">
-                    <div className={`text-[10px] font-black uppercase mb-1 ${i % 2 === 0 ? 'text-village-green' : 'text-village-yellow'}`}>
-                        {new Date(e.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}
-                    </div>
-                    <h4 className="font-bold text-xl text-gray-900">{e.title}</h4>
-                    <p className="text-sm text-gray-400 font-medium">{e.location}</p>
-                  </div>
-                  <div className="hidden sm:block">
-                      <svg className="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/></svg>
-                  </div>
-                </div>
-              ))}
+
+            <div className="lg:col-span-6">
+              <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
+                <img
+                  src="/src/assets/images/iguersafene_tajmaat_assembly_1794143440127.jpg"
+                  alt="Tajmaât d'Iguersafene"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-72 sm:h-80 object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Accès Directs aux Espaces Dédiés (3 cartes simples) */}
+      <section className="py-16 bg-white border-t border-stone-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div
+              onClick={() => onNavigate('museum')}
+              className="p-6 rounded-2xl bg-stone-50 border border-stone-200 hover:border-village-red/40 hover:bg-stone-100/60 transition-all cursor-pointer group flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-xs font-semibold text-village-red uppercase tracking-wider block mb-2">
+                  Mémoire
+                </span>
+                <h3 className="text-lg font-display font-bold text-stone-900 group-hover:text-village-red transition-colors mb-2">
+                  Musée des 99 Martyrs
+                </h3>
+                <p className="text-xs text-stone-600 font-light leading-relaxed mb-4">
+                  Recueillement et hommage aux 99 martyrs tombés lors du bombardement du 4 décembre 1957.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-village-red">Consulter le mémorial →</span>
+            </div>
+
+            <div
+              onClick={() => onNavigate('rules')}
+              className="p-6 rounded-2xl bg-stone-50 border border-stone-200 hover:border-village-green/40 hover:bg-stone-100/60 transition-all cursor-pointer group flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-xs font-semibold text-village-green uppercase tracking-wider block mb-2">
+                  Archives & Lois
+                </span>
+                <h3 className="text-lg font-display font-bold text-stone-900 group-hover:text-village-green transition-colors mb-2">
+                  Règlements & Plan 1893
+                </h3>
+                <p className="text-xs text-stone-600 font-light leading-relaxed mb-4">
+                  Charte environnementale, règles d'urbanisme et plan cadastral historique du Sénatus-Consulte.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-village-green">Voir les documents →</span>
+            </div>
+
+            <div
+              onClick={() => onNavigate('gallery')}
+              className="p-6 rounded-2xl bg-stone-50 border border-stone-200 hover:border-village-blue/40 hover:bg-stone-100/60 transition-all cursor-pointer group flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-xs font-semibold text-village-blue uppercase tracking-wider block mb-2">
+                  Patrimoine
+                </span>
+                <h3 className="text-lg font-display font-bold text-stone-900 group-hover:text-village-blue transition-colors mb-2">
+                  Galerie Photos & Vidéos
+                </h3>
+                <p className="text-xs text-stone-600 font-light leading-relaxed mb-4">
+                  Les ruelles fleuries, les paysages d'Akfadou et les festivités traditionnelles en images.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-village-blue">Parcourir la galerie →</span>
             </div>
           </div>
         </div>

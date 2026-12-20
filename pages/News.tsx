@@ -1,6 +1,6 @@
 
 import React, { useState, useMemo } from 'react';
-import { NEWS } from '../constants';
+import { useVillageData } from '../services/dataStore';
 
 interface NewsProps {
   onSelectNews: (id: string) => void;
@@ -9,12 +9,13 @@ interface NewsProps {
 const ITEMS_PER_PAGE = 10;
 
 const News: React.FC<NewsProps> = ({ onSelectNews }) => {
+  const { articles } = useVillageData();
   const [currentPage, setCurrentPage] = useState(1);
 
   // Tri des articles par date décroissante (le plus récent en premier)
   const sortedNews = useMemo(() => {
-    return [...NEWS].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  }, []);
+    return [...articles].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }, [articles]);
 
   // Calcul de la pagination
   const totalPages = Math.ceil(sortedNews.length / ITEMS_PER_PAGE);
@@ -41,30 +42,36 @@ const News: React.FC<NewsProps> = ({ onSelectNews }) => {
           <article 
             key={n.id} 
             onClick={() => onSelectNews(n.id)}
-            className="bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all border border-gray-50 group flex flex-col cursor-pointer"
+            className="bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-stone-300 hover:shadow-md transition-all group flex flex-col cursor-pointer justify-between"
           >
-            <div className="h-64 relative overflow-hidden">
-              <img src={n.image} alt={n.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-              <div className="absolute top-6 left-6 bg-white/90 backdrop-blur-sm px-4 py-1.5 rounded-full text-[10px] font-black uppercase text-village-blue shadow-sm">
-                {n.category}
+            <div>
+              <div className="h-56 relative overflow-hidden bg-stone-100">
+                <img 
+                  src={n.image} 
+                  alt={n.title} 
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-500" 
+                />
+              </div>
+              <div className="p-6">
+                <div className="flex items-center gap-2 text-xs text-stone-500 mb-2 font-sans">
+                  <span>{new Date(n.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-semibold text-stone-800">{n.category}</span>
+                </div>
+                <h2 className="text-xl font-bold mb-2 text-stone-900 group-hover:text-village-blue transition-colors line-clamp-2 leading-snug font-display">
+                  {n.title}
+                </h2>
+                <p className="text-stone-600 text-xs sm:text-sm line-clamp-3 leading-relaxed font-light">
+                  {n.summary}
+                </p>
               </div>
             </div>
-            <div className="p-8 flex-grow flex flex-col">
-              <time className="text-[10px] font-black text-gray-400 mb-4 uppercase tracking-widest">
-                {new Date(n.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
-              </time>
-              <h2 className="text-2xl font-bold mb-4 text-gray-900 group-hover:text-village-blue transition-colors line-clamp-2 leading-snug font-display">
-                {n.title}
-              </h2>
-              <p className="text-gray-600 text-sm mb-8 line-clamp-3 leading-relaxed font-light">
-                {n.summary}
-              </p>
-              <div className="mt-auto pt-6 border-t border-gray-50 flex items-center justify-between">
-                <span className="text-village-blue text-xs font-black flex items-center tracking-widest">
-                  LIRE L'ARTICLE
-                  <svg className="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </span>
-              </div>
+            <div className="px-6 pb-6 pt-2">
+              <span className="text-village-blue text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                <span>Lire l'article</span>
+                <span>→</span>
+              </span>
             </div>
           </article>
         ))}

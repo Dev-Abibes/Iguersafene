@@ -4,7 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iguersafene - Portail Officiel</title>
+    <title>Iguersafene - Village du Monde</title>
+    <meta name="description" content="Portail officiel d'Iguersafene, Village du Monde. Informations administratives, culturelles et environnementales.">
+    <meta property="og:title" content="Iguersafene - Village du Monde">
+    <meta property="og:description" content="Portail officiel d'Iguersafene, Village du Monde. Informations administratives, culturelles et environnementales.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <style>
@@ -46,19 +49,20 @@
             background-color: #059669;
             transform: translateY(-2px);
         }
+
+        @keyframes slideMotion {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.07) translate(-1%, -0.5%); }
+            100% { transform: scale(1.04) translate(0.5%, 0.5%); }
+        }
+        .slide-motion {
+            animation: slideMotion 16s ease-in-out infinite alternate;
+            will-change: transform;
+        }
     </style>
-<script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "@google/genai": "https://esm.sh/@google/genai@^1.40.0"
-  }
-}
-</script>
 </head>
 <body class="bg-white text-gray-900 overflow-x-hidden">
     <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
 </body>
 </html>

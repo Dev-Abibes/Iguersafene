@@ -1,19 +1,192 @@
 
-import { NavItem, NewsItem, EventItem, GalleryMedia, VillageDocument, Martyr, Association } from './types';
+import { NavItem, NewsItem, EventItem, GalleryMedia, VillageDocument, Martyr, Association, VillagePOI, HistoricalArchive, VillageAnnouncement } from './types';
 
 export const VILLAGE_NAME = "Iguersafene - Village du Monde";
 
-export const NAV_ITEMS: NavItem[] = [
+export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Accueil' },
-  { id: 'about', label: 'À Propos' },
-  { id: 'museum', label: 'Musée' },
+  { id: 'map', label: 'Carte' },
+  { id: 'about', label: 'Histoire' },
   { id: 'news', label: 'Actualités' },
-  { id: 'events', label: 'Événements' },
-  { id: 'gallery', label: 'Photos' },
-  { id: 'video', label: 'Vidéos' },
-  { id: 'rules', label: 'Règlements' },
-  { id: 'contact', label: 'Contact' },
 ];
+
+export const SECONDARY_NAV_ITEMS: NavItem[] = [
+  { id: 'museum', label: 'Musée des 99 Martyrs' },
+  { id: 'rules', label: 'Archives & Règlements' },
+  { id: 'events', label: 'Événements' },
+  { id: 'gallery', label: 'Galerie Photos' },
+  { id: 'contact', label: 'Contact Mairie' },
+  { id: 'admin', label: 'Espace Administration' },
+];
+
+export const NAV_ITEMS: NavItem[] = [
+  ...PRIMARY_NAV_ITEMS,
+  ...SECONDARY_NAV_ITEMS
+];
+
+export const VILLAGE_POIS: VillagePOI[] = [
+  {
+    id: 'tajmaat',
+    name: "Tajmaât n Taddart",
+    kabyleName: "Tajmaɛt n Taddart (L'Assemblée Centrale)",
+    category: "Démocratie & Société",
+    coordinates: {
+      lat: 36.7119,
+      lng: 4.5325,
+      x: 50,
+      y: 52
+    },
+    altitude: "890 m",
+    shortDescription: "Cœur politique et social du village, lieu des délibérations démocratiques sous le grand chêne centenaire.",
+    historicalContext: "Attestée depuis le XVIe siècle sous le Royaume de Koukou, la Tajmaât d'Iguersafene a traversé les siècles sans jamais céder son autonomie. Elle a été le rempart contre l'administration coloniale et le pivot de la renaissance écologique moderne.",
+    culturalSignificance: "Chaque chef de famille y dispose d'une voix égale. Les décisions se prennent au consensus après débat contradictoire libre. La Tajmaât fait respecter les 'Lqanun' (règlements coutumiers) et veille sur la cohésion fraternelle.",
+    periodOrDate: "Institution séculaire vivante",
+    anecdoteOrQuote: "« D aseqqamu i d-yettawin talwit » — C'est de l'assemblée des sages que naît la paix du village.",
+    image: "/src/assets/images/iguersafene_tajmaat_assembly_1794143440127.jpg",
+    tags: ["Démocratie Directe", "Tajmaât", "Chêne Ancestral", "Consensus", "Lqanun"]
+  },
+  {
+    id: 'memorial',
+    name: "Mémorial des 99 Martyrs",
+    kabyleName: "Agni n Yimeɣrasen (Haut Mémorial)",
+    category: "Histoire & Mémoire",
+    coordinates: {
+      lat: 36.7135,
+      lng: 4.5340,
+      x: 68,
+      y: 32
+    },
+    altitude: "915 m",
+    shortDescription: "Monument sacré érigé en mémoire des 99 martyrs d'Iguersafene tombés lors du bombardement du 4 décembre 1957.",
+    historicalContext: "Le 4 décembre 1957, l'aviation coloniale déverse des tonnes de bombes sur Iguersafene, suspecté d'abriter le PC de la Wilaya III et de ravitailler les maquis d'Akfadou. Le village est décrété 'Zone Rouge' et entièrement rasé. 99 citoyens, enfants, femmes et maquisards, y périssent.",
+    culturalSignificance: "Chaque 4 décembre, les villageois et les délégations de toute la Kabylie se rassemblent au mémorial pour une journée de mémoire, de conférences historiques et de recueillement avec les chants traditionnels de deuil (Achewiq).",
+    periodOrDate: "4 Décembre 1957 (Guerre de Libération)",
+    anecdoteOrQuote: "« Un village brûlé par les bombes, mais dont la flamme de la liberté ne s'est jamais éteinte. »",
+    image: "/src/assets/images/iguersafene_village_panorama_1794143439677.jpg",
+    tags: ["Zone Rouge", "4 Décembre 1957", "99 Martyrs", "Résistance", "Mémoire"]
+  },
+  {
+    id: 'tala',
+    name: "Tala n Taddart (La Grande Fontaine)",
+    kabyleName: "Tala n Wadda (La Fontaine Basse)",
+    category: "Écologie & Eau",
+    coordinates: {
+      lat: 36.7108,
+      lng: 4.5312,
+      x: 34,
+      y: 68
+    },
+    altitude: "870 m",
+    shortDescription: "Source d'eau de montagne pure canalisée en pierre de taille, lieu historique de parole et de convivialité.",
+    historicalContext: "Alimentée directement par les résurgences profondes du massif d'Akfadou, cette fontaine a garanti la survie du village lors des grandes sécheresses du XIXe siècle. Les bassins de décantation et lavoirs ont été sculptés à la main par les tailleurs de pierre locaux.",
+    culturalSignificance: "Espace traditionnellement réservé aux femmes pour le puisage de l'eau dans les cruches en terre cuite (Agellim), Tala est le berceau de la poésie orale kabyle, des confidences et des célébrations printanières.",
+    periodOrDate: "Fondation médiévale",
+    anecdoteOrQuote: "« Aman d tudert » — L'eau est la vie, chaque goutte descendant d'Akfadou est un don à préserver.",
+    image: "/src/assets/images/iguersafene_green_village_alley_1794143441661.jpg",
+    tags: ["Source Pure", "Patrimoine de l'Eau", "Tala", "Pierre de Taille", "Poésie Orale"]
+  },
+  {
+    id: 'tri-ecologique',
+    name: "Centre de Tri & Écologie Citoyenne",
+    kabyleName: "Ammas n Usufeɣ d Utri (Tiwizi)",
+    category: "Écologie & Eau",
+    coordinates: {
+      lat: 36.7095,
+      lng: 4.5290,
+      x: 22,
+      y: 80
+    },
+    altitude: "855 m",
+    shortDescription: "Installation pilote de tri sélectif, compostage et valorisation des déchets qui a valu à Iguersafene son sacre de village le plus propre.",
+    historicalContext: "Face à la crise des décharges sauvages en Kabylie, le comité de village a instauré en 2012 une charte écologique stricte : tri à la source dans chaque foyer, collecte différenciée et compostage collectif. En 2014, Iguersafene remporte le prestigieux 1er prix Rabah Aïssat.",
+    culturalSignificance: "L'écologie n'est pas vue ici comme une contrainte moderne, mais comme le prolongement naturel du respect kabyle pour la terre nourricière (Tamurt). Le village reçoit chaque année des dizaines de délégations venues s'inspirer de son modèle.",
+    periodOrDate: "Consécration en 2014 (Prix Rabah Aïssat)",
+    anecdoteOrQuote: "« La propreté n'est pas une corvée, c'est l'habit de dignité de notre village. »",
+    image: "/src/assets/images/iguersafene_green_village_alley_1794143441661.jpg",
+    tags: ["Village le Plus Propre", "Tri Sélectif", "Compostage", "Tiwizi Écologique", "Zéro Déchet"]
+  },
+  {
+    id: 'akfadou',
+    name: "Forêt d'Akfadou & Sentier des Guetteurs",
+    kabyleName: "Tiẓgi n Wakfadu (Sanctuaire Naturel)",
+    category: "Nature & Randonnée",
+    coordinates: {
+      lat: 36.7200,
+      lng: 4.5420,
+      x: 82,
+      y: 18
+    },
+    altitude: "1 050 m",
+    shortDescription: "Massif majestueux de chênes zéens et de cèdres, poumon vert et sanctuaire naturel imprenable de la Wilaya III.",
+    historicalContext: "Cette immense forêt dense a constitué l'un des bastions stratégiques les plus secrets de la guerre d'indépendance, abritant le poste de commandement du Colonel Amirouche. Les sentiers escarpés reliant Iguersafene à la forêt permettaient le ravitaillement nocturne.",
+    culturalSignificance: "Riche en faune (singes magots, sangliers, aigles royaux) et en flore médicinale protégée, Akfadou est pour les habitants d'Iguersafene un refuge spirituel et un territoire de randonnée communautaire régulier.",
+    periodOrDate: "Forêt primaire protégée",
+    anecdoteOrQuote: "« Les arbres d'Akfadou ont des yeux et des oreilles, ils ont gardé tous nos secrets. »",
+    image: "/src/assets/images/iguersafene_akfadou_forest_1794143441555.jpg",
+    tags: ["Akfadou", "Chênes Zéens", "Faune Sauvage", "Sentiers Historiques", "Wilaya III"]
+  },
+  {
+    id: 'azetta',
+    name: "Maison de l'Artisanat n-Azetta",
+    kabyleName: "Axxam n Uzetta (Tissage & Laine)",
+    category: "Patrimoine & Artisanat",
+    coordinates: {
+      lat: 36.7128,
+      lng: 4.5310,
+      x: 40,
+      y: 44
+    },
+    altitude: "895 m",
+    shortDescription: "Atelier communautaire où se perpétuent les techniques de tissage des tapis en laine et des burnous traditionnels.",
+    historicalContext: "Le métier à tisser vertical (*Azetta*) trône dans les maisons traditionnelles d'Iguersafene depuis des siècles. L'association culturelle Ithran y organise des ateliers de transmission pour former la jeune génération.",
+    culturalSignificance: "Les symboles géométriques tissés (losanges, chevrons, yeux protecteurs) forment une véritable écriture symbolique de la cosmogonie amazighe, racontant la fertilité, la terre et la protection du foyer.",
+    periodOrDate: "Savoir-faire ancestral perpétué",
+    anecdoteOrQuote: "« Chaque fil croisé est une prière pour la bénédiction de la maison. »",
+    image: "https://images.unsplash.com/photo-1576016773322-80c2793d5159?auto=format&fit=crop&q=80&w=800",
+    tags: ["Azetta", "Tissage", "Laine Locale", "Symboles Berbères", "Artisanat Féminin"]
+  },
+  {
+    id: 'moulins',
+    name: "Ighzer & Anciens Moulins à Huile",
+    kabyleName: "Tisiarin n Zzit (Moulins de la Vallée)",
+    category: "Patrimoine & Artisanat",
+    coordinates: {
+      lat: 36.7142,
+      lng: 4.5270,
+      x: 26,
+      y: 38
+    },
+    altitude: "840 m",
+    shortDescription: "Vestiges des moulins hydrauliques en pierre taillée le long du ruisseau, témoins de l'oléiculture d'Iguersafene.",
+    historicalContext: "L'huile d'olive d'Iguersafene, issue d'arbres centenaires perchés sur des terrasses de pierre, était jadis pressée au bord de l'Ighzer grâce à la force motrice des eaux d'hiver.",
+    culturalSignificance: "La récolte de l'olive en automne mobilise tout le village dans un esprit de solidarité collective. L'huile est réputée pour sa saveur fruitée et ses vertus thérapeutiques traditionnelles.",
+    periodOrDate: "XVIIIe - XXe siècle",
+    anecdoteOrQuote: "« Azemmur d amdakel n useggas » — L'olivier est le compagnon fidèle des saisons.",
+    image: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&q=80&w=800",
+    tags: ["Oléiculture", "Moulins Traditionnels", "Ighzer", "Huile d'Olive", "Terrasses"]
+  },
+  {
+    id: 'stade',
+    name: "Stade Municipal & Annar n Taddart",
+    kabyleName: "Annar n Taddart (Complexe Sportif CSI)",
+    category: "Démocratie & Société",
+    coordinates: {
+      lat: 36.7080,
+      lng: 4.5360,
+      x: 74,
+      y: 76
+    },
+    altitude: "875 m",
+    shortDescription: "Complexe sportif communal réaménagé par la jeunesse et le Club Sportif Iguersafene pour les tournois régionaux.",
+    historicalContext: "Terrain aménagé bénévolement par les jeunes d'Iguersafene lors des sessions régulières de Tiwizi, devenant un modèle d'infrastructure sportive rurale gérée par la communauté.",
+    culturalSignificance: "Théâtre du grand tournoi annuel inter-quartiers et inter-villages en juillet-août, c'est le grand rendez-vous de retrouvailles entre les résidents permanents et la diaspora en vacances.",
+    periodOrDate: "Aménagé par Tiwizi citoyenne",
+    anecdoteOrQuote: "« Le sport au village est une école de respect et de fraternité. »",
+    image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=800",
+    tags: ["Sport & Jeunesse", "CSI", "Tournoi Estival", "Tiwizi", "Fraternité"]
+  }
+];
+
 
 export const VILLAGE_FAMILIES = [
   'Akemoun', 'Akli', 'Aklil', 'Amimer', 'Amran', 'Bakour', 'Bessa', 'Bessas', 
@@ -95,6 +268,38 @@ const GENERATED_MARTYRS: Martyr[] = Array.from({ length: 94 }, (_, i) => {
 export const MARTYRS: Martyr[] = [...BASE_MARTYRS, ...GENERATED_MARTYRS];
 
 export const NEWS: NewsItem[] = [
+  {
+    id: 'memoire-99-martyrs',
+    title: 'Iguersafène : La mémoire vivante des 99 martyrs d’un village rebelle',
+    summary: 'Accroché aux reliefs escarpés de la Haute Kabylie, Iguersafène perpétue avec fierté la mémoire des 99 martyrs tombés durant la Guerre de libération nationale (1954-1962).',
+    content: `Accroché aux reliefs escarpés de la Haute Kabylie, dans la commune d’Idjeur (wilaya de Tizi Ouzou), le village d’Iguersafène incarne bien plus qu’un patrimoine architectural ou une terre attachée à ses traditions ancestrales. Il est un haut lieu de la mémoire nationale algérienne. Derrière la sérénité de ses oliveraies et la fierté de ses ruelles de pierre résonne le sacrifice ultime de **99 de ses enfants**, tombés au champ d’honneur durant la Guerre de libération nationale (1954-1962).
+
+---
+
+### Un bastion de la révolution au cœur du Djurdjura
+
+Dès le déclenchement de l’insurrection le 1er novembre 1954, Iguersafène, de par sa position stratégique et la détermination de sa population, s’est imposé comme un refuge et un point d’appui majeur pour les moudjahidine de l’Armée de libération nationale (ALN). Situé à proximité des grands massifs forestiers de l’Akfadou et de la Mizrana, le village offrait un maillage naturel favorable aux opérations de résistance.
+
+Mais cet engagement sans faille a eu un prix terrible. Tout au long des sept années et demie de conflit, le village a été la cible de ratissages incessants, de bombardements et de représailles systématiques de l’armée coloniale. Malgré les déplacements forcés, la faim et la destruction de nombreuses habitations, la flamme de la résistance ne s’est jamais éteinte. Les femmes, tout comme les hommes, ont joué un rôle déterminant dans le soutien logistique, le renseignement et les soins aux combattants.
+
+### 99 noms, une même promesse
+
+Le chiffre de **99 martyrs** (*chahids*) témoigne de l’ampleur exceptionnelle du tribut payé par une seule localité. Rapporté à la taille de la population de l’époque, ce bilan signifie que pratiquement chaque foyer d’Iguersafène a été touché par le deuil.
+
+Certains sont tombés les armes à la main dans les embuscades et les affrontements directs dans les montagnes kabyles ; d’autres ont été arrêtés, torturés et exécutés pour avoir refusé de trahir leurs frères ou de livrer les secrets du maquis. Chaque nom gravé dans la pierre rappelle un visage, une jeunesse sacrifiée et un idéal commun : l’indépendance et la dignité.
+
+### Un devoir de mémoire indélébile
+
+Plus de soixante ans après l’indépendance, Iguersafène n’a rien oublié. Le village perpétue le souvenir de ses 99 martyrs avec une ferveur intacte. La stèle commémorative, érigée au cœur de la localité, rassemble régulièrement les générations : les anciens moudjahidine, témoins directs de cette épopée, y croisent les jeunes du village venus écouter le récit de ceux qui ont tout donné.
+
+À travers ses associations locales, ses initiatives citoyennes et sa propreté exemplaire qui fait aujourd’hui la renommée du village à travers tout le pays, Iguersafène honore à sa manière l’héritage de ses aïeux. Car au-delà des commémorations officielles du 5 juillet ou du 1er novembre, la plus belle façon de rendre hommage aux 99 martyrs reste de préserver la solidarité, l’unité et l’amour de la terre qu’ils ont tant défendue.
+
+> *« On ne meurt vraiment que lorsqu’on est oublié. »* À Iguersafène, les 99 martyrs vivent à jamais dans le cœur de chaque habitant et dans l’âme de la Kabylie tout entière.`,
+    date: '2026-12-19',
+    category: 'Culture',
+    image: '/src/assets/images/iguersafene_village_panorama_1794143439677.jpg',
+    tags: ['99 Martyrs', 'Mémoire', 'Histoire', 'Kabylie', 'Idjeur']
+  },
   {
     id: 'tissage-tapis',
     title: 'Le Tissage n n-Azetta : Trame de notre histoire',
@@ -377,9 +582,49 @@ export const GALLERY: GalleryMedia[] = [
 ];
 
 export const DOCUMENTS: VillageDocument[] = [
+  { 
+    id: 'd-plan-1893', 
+    title: 'Plan Cadastral du Sénatus-Consulte (1893)', 
+    description: 'Document officiel d\'archive du Service de la Topographie : délimitation de la Tribu des Beni-Idjeur Djebel (Douar Idjeur) et du Canton d\'Iguersafene.', 
+    date: '1893-01-01', 
+    size: '3.4 MB', 
+    type: 'PLAN', 
+    category: 'Archive',
+    fileUrl: '/assets/aistudio/plan_ed8b795f.png',
+    thumbnailUrl: '/assets/aistudio/plan_ed8b795f.png',
+    era: '1893 (XIXe siècle)'
+  },
   { id: 'd1', title: 'Règlement intérieur du village', description: 'Document définissant les règles de vie commune et d’urbanisme.', date: '2023-12-01', size: '1.2 MB', type: 'PDF', category: 'Règlement' },
   { id: 'd2', title: 'Plan Local d’Urbanisme (PLU)', description: 'Carte et règlementation des zones constructibles.', date: '2024-01-15', size: '4.5 MB', type: 'PDF', category: 'Arrêté' },
   { id: 'd3', title: 'Formulaire de demande d’aide sociale', description: 'À remplir pour toute demande auprès de la commission sociale.', date: '2024-02-10', size: '250 KB', type: 'PDF', category: 'Formulaire' },
+];
+
+export const HISTORICAL_ARCHIVES: HistoricalArchive[] = [
+  {
+    id: 'plan-senatus-consulte-1893',
+    year: '1893',
+    title: "Plan Cadastral du Sénatus-Consulte de 1893",
+    frenchTitle: "Sénatus-Consulte — Tribu des Beni-Idjeur Djebel — Douar Idjeur (1893)",
+    type: "Carte Topographique & Cadastre Foncier",
+    description: "Carte officielle d'archive de 1893 délimitant l'ensemble territorial du Douar Idjeur et identifiant précisément le Canton d'Iguersafene au sein de la Tribu des Beni-Idjeur Djebel.",
+    historicalContext: "Dans le cadre de l'application du décret du Sénatus-Consulte en Kabylie, ce document patrimonial majeur de 1893 a fixé la délimitation foncière, les cantons communaux, les limites coutumières avec les tribus voisines (Beni Ghobri, Beni Mansour, Beni Idjeur Sahel) et le tracé des chemins séculaires vers la forêt d'Akfadou.",
+    imageUrl: "/assets/aistudio/plan_ed8b795f.png",
+    details: [
+      { label: "Date d'établissement", value: "1893 (Service de la Topographie)" },
+      { label: "Circonscription", value: "Tribu des Beni-Idjeur Djebel / Douar Idjeur" },
+      { label: "Canton clé", value: "Canton d'Iguersafene (Canton de Iguersafen)" },
+      { label: "Tribus limitrophes", value: "Tribu des Beni Ghobri, Tribu des Beni Mansour, Beni Idjeur Sahel" },
+      { label: "Repères naturels", value: "Massif d'Akfadou, Oueds, Sentiers muletiers et crêtes du Djurdjura" },
+      { label: "Source archivistique", value: "Archives Nationales & Cadastre Historique d'Algérie" }
+    ],
+    cantonsIncluded: [
+      "Canton d'Iguersafene",
+      "Canton de Tala Kélan",
+      "Canton de Mahagga",
+      "Canton de Boumessaoud"
+    ],
+    keyFiguresOrSignatures: "Cachet officiel du Service de la Topographie, commissaires-délimiteurs et représentants de Tajmaât."
+  }
 ];
 
 export const VILLAGE_PRESIDENTS = [
@@ -399,6 +644,7 @@ export const HISTORY_MILESTONES = [
   { year: 'Après 1700', event: 'Division de Koukou Ouffela et ère des Ath Kaci. Consolidation de Tajmaât.' },
   { year: '1854 - 1857', event: 'Résistance armée avec Fatma N\'Soumer et Cherif Boubaghla. Lutte héroïque pour la terre kabyle.' },
   { year: '1871', event: 'Participation active à l\'insurrection de Mokrani et Cheikh El Haddad.' },
+  { year: '1893', event: 'Sénatus-Consulte & Délimitation Foncière : Établissement du plan cadastral historique du Douar Idjeur et du Canton d\'Iguersafene (Tribu des Beni-Idjeur Djebel), document fondamental fixant les limites territoriales et coutumières.' },
   { year: '1954 - 1962', event: 'Guerre de Libération. Engagement total dès la première heure pour l\'indépendance.' },
   { year: '1957', event: 'Le 4 décembre : Bombardement total. Village brûlé, décrété Zone Rouge. Exode vers Akfadou et villages voisins.' },
   { year: '1994 - 2000', event: 'Résistance citoyenne exemplaire contre le terrorisme. Le village s\'organise pour protéger sa terre et ses habitants.' },
@@ -431,5 +677,38 @@ export const ASSOCIATIONS: Association[] = [
     description: 'Encadrement des sections football, volleyball et organisation du tournoi annuel inter-quartiers.',
     icon: 'M13 10V3L4 14h7v7l9-11h-7z',
     color: 'bg-village-red'
+  }
+];
+
+export const INITIAL_ANNOUNCEMENTS: VillageAnnouncement[] = [
+  {
+    id: 'ann-1',
+    title: 'Tiwizi Générale : Nettoyage & Embellissement Printanier',
+    content: 'Tajmaât convie l\'ensemble des citoyens au grand chantier solidaire de curage des rigoles et d\'entretien des sentiers d\'Akfadou ce samedi dès 8h00. Rendez-vous sur la place centrale.',
+    date: '2026-05-10',
+    category: 'Tiwizi',
+    priority: 'high',
+    author: 'Comité de Village',
+    isActive: true
+  },
+  {
+    id: 'ann-2',
+    title: 'Adduction d\'Eau : Maintenance programmée de la fontaine Tala',
+    content: 'Des travaux de réfection du filtre à sable des bassins de décantation de Tala n Wadda auront lieu mardi prochain. L\'approvisionnement sera maintenu par la source haute.',
+    date: '2026-04-28',
+    category: 'Eau & Énergie',
+    priority: 'normal',
+    author: 'Commission Environnement',
+    isActive: true
+  },
+  {
+    id: 'ann-3',
+    title: 'Tri Sélectif : Distribution des nouveaux bacs de compostage',
+    content: 'L\'association Tiwizi met à la disposition des foyers 40 nouveaux composteurs en bois local pour valoriser les déchets organiques. Inscription auprès du secrétariat.',
+    date: '2026-04-15',
+    category: 'Général',
+    priority: 'normal',
+    author: 'Association Tiwizi',
+    isActive: true
   }
 ];

@@ -3,5 +3,8 @@
   "description": "Portail officiel d'Iguersafene, Village du Monde. Informations administratives, culturelles et environnementales.",
   "requestFramePermissions": [
     "geolocation"
+  ],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]
 }

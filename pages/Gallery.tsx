@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from 'react';
 import { GALLERY } from '../constants';
 import { GalleryMedia } from '../types';
+import { useVillageData } from '../services/dataStore';
 
 interface GalleryProps {
   type: 'image' | 'video';
@@ -10,19 +11,25 @@ interface GalleryProps {
 const ITEMS_PER_PAGE = 20;
 
 const Gallery: React.FC<GalleryProps> = ({ type }) => {
+  const { photos } = useVillageData();
   const [activeCategory, setActiveCategory] = useState('Tous');
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedMedia, setSelectedMedia] = useState<GalleryMedia | null>(null);
 
   const categories = ['Tous', 'Paysage', 'Événement', 'Vie Quotidienne', 'Patrimoine'];
 
+  const sourceMedia = useMemo(() => {
+    if (type === 'image') return photos;
+    return GALLERY.filter(m => m.type === 'video');
+  }, [type, photos]);
+
   const filteredMedia = useMemo(() => {
-    return GALLERY.filter(m => {
+    return sourceMedia.filter(m => {
       const typeMatch = m.type === type;
       const categoryMatch = activeCategory === 'Tous' || m.category === activeCategory;
       return typeMatch && categoryMatch;
     });
-  }, [type, activeCategory]);
+  }, [type, activeCategory, sourceMedia]);
 
   // Pagination logic
   const totalPages = Math.ceil(filteredMedia.length / ITEMS_PER_PAGE);
